@@ -85,7 +85,6 @@ button{font:inherit;color:inherit;cursor:pointer}
   <h2 id="gal-t">Hechas a mano</h2>
   <p class="note">Piezas únicas, tejidas nudo a nudo.</p>
   <div class="filters">
-    <div class="frow" id="f-col"><b>Color</b></div>
     <div class="frow" id="f-size"><b>Medida</b></div>
   </div>
   <div class="count" id="count" aria-live="polite"></div>
@@ -251,30 +250,30 @@ const rugsData=[
   {c:'1714',ft:`7'9" × 11'3"`,m:'2.36 × 3.43',w:2.36,fam:'amarillo',file:'1714'},
   {c:'Sin código',ft:'',m:'',w:0,fam:'tierra',file:'sin-codigo'}
 ];
-const FAM={rojo:'Rojos y rosas',tierra:'Tierra y beige',azul:'Azules y grises',amarillo:'Amarillos y verdes'};
-const bucket=w=>!w?'':w<2.2?'M':w<2.8?'L':'XL';
-const SIZES=[['all','Todas'],['M','Hasta 2 m de ancho'],['L','2.3 a 2.7 m de ancho'],['XL','2.8 m o más de ancho']];
-const COLS=[['all','Todos'],...Object.entries(FAM)];
-const st={col:'all',size:'all'};
+const bucket=w=>!w?'':w<2.2?'S':w<2.8?'M':'L';
+const SIZES=[['all','Todas'],['S','Pequeñas'],['M','Medianas'],['L','Grandes']];
+const SNAME={S:'Pequeña',M:'Mediana',L:'Grande'};
+const st={size:'all'};
+rugsData.sort((a,b)=>(a.w||99)-(b.w||99));
 const img=r=>'hm-'+r.file+'.jpg';
 const label=r=>r.c==='Sin código'?r.c:'Ref. '+r.c;
 const $=id=>document.getElementById(id);
 
 const chips=(el,list,key)=>{el.insertAdjacentHTML('beforeend',list.map(([v,t])=>`<button class="chip" data-k="${key}" data-v="${v}" aria-pressed="${st[key]===v}">${t}</button>`).join(''))};
-chips($('f-col'),COLS,'col');chips($('f-size'),SIZES,'size');
+chips($('f-size'),SIZES,'size');
 
 const render=()=>{
   document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',st[b.dataset.k]===b.dataset.v));
-  const list=rugsData.filter(r=>(st.col==='all'||r.fam===st.col)&&(st.size==='all'||bucket(r.w)===st.size));
+  const list=rugsData.filter(r=>st.size==='all'||bucket(r.w)===st.size);
   $('count').textContent=list.length===1?'1 alfombra':list.length+' alfombras';
   $('grid').innerHTML=list.length?list.map(r=>`<button class="item" data-c="${r.c}">
     <img src="${img(r)}" alt="Alfombra ${label(r)}" loading="lazy">
-    <div class="meta"><div class="row"><span>${FAM[r.fam]}</span></div><h3>${label(r)}</h3><div class="row"><span>${r.m?r.m+' m':'Medida por confirmar'}</span></div></div>
-  </button>`).join(''):`<div class="empty" style="grid-column:1/-1">No hay alfombras con esos filtros.<br><button class="chip" id="clear">Quitar filtros</button></div>`;
+    <div class="meta"><div class="row"><span>${SNAME[bucket(r.w)]||'&nbsp;'}</span></div><h3>${label(r)}</h3><div class="row"><span>${r.m?r.m+' m':'Medida por confirmar'}</span></div></div>
+  </button>`).join(''):`<div class="empty" style="grid-column:1/-1">No hay alfombras de esa medida.<br><button class="chip" id="clear">Ver todas</button></div>`;
 };
 document.addEventListener('click',e=>{
   const ch=e.target.closest('.chip[data-k]');if(ch){st[ch.dataset.k]=ch.dataset.v;render();return}
-  if(e.target.closest('#clear')){st.col='all';st.size='all';render();return}
+  if(e.target.closest('#clear')){st.size='all';render();return}
   const it=e.target.closest('.item');if(it)openD(it.dataset.c);
 });
 
@@ -369,7 +368,7 @@ $('cta').addEventListener('click',()=>$('cols').scrollIntoView({behavior:'smooth
 addEventListener('hashchange',show);
 render();show();
 const kiosk=matchMedia('(min-width:900px) and (orientation:portrait)');
-let idle;const reset=()=>{clearTimeout(idle);if(!kiosk.matches)return;idle=setTimeout(()=>{closeD();closeG();st.col='all';st.size='all';render();if(isGal())goHome();else scrollTo({top:0,behavior:'smooth'})},90000)};
+let idle;const reset=()=>{clearTimeout(idle);if(!kiosk.matches)return;idle=setTimeout(()=>{closeD();closeG();st.size='all';render();if(isGal())goHome();else scrollTo({top:0,behavior:'smooth'})},90000)};
 ['pointerdown','scroll','keydown'].forEach(e=>addEventListener(e,reset,{passive:true}));reset();
 }
 </script>
