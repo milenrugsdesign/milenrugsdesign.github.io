@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milén Catálogo Tienda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Josefin+Sans:wght@300;400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, elegant showroom — a salesperson's opening line, not an ad
+   IDEA: a rack of rugs you flip through, one by one, like in the store
+   PICTURE: the real rug photos in a large grid; catalogs as drawn hanging rugs
+   COLOUR and TYPE: Milén navy, ivory and gold; Cormorant Garamond wordmark + Jost
+   LAYOUT: vertical totem — wordmark, welcome, gallery with filters, catalogs, help strip */
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#0f1729);--ink:light-dark(#191932,#f3ede1);--soft:light-dark(#5b6479,#b9bccb);--navy:#191932;--cream:#fcf8db;--gold:#b08d57;--ivory:#f6f1e7;--card:light-dark(#fffdf8,#18233d);--line:light-dark(#e4dccb,#2a3758);--btn:light-dark(#191932,#b08d57);--btnink:light-dark(#f6f1e7,#0f1729)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Jost,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.mark{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,5vw,64px) max(6vw,18px)}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (min-width:900px) and (orientation:portrait){body>:not(.zv):not(script):not(style){zoom:1.3}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-direction:column;align-items:center;text-align:center;background:#ece9e2;color:var(--navy);padding:clamp(26px,4vw,40px) 18px clamp(22px,3.4vw,34px)}
+.mark{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(46px,8vw,76px);letter-spacing:.14em;padding-left:.14em;font-weight:500;line-height:1}
+.top .logo{display:block;width:clamp(220px,44vw,420px);height:auto}
+.blogo{display:block;height:44px;width:auto;margin-left:auto}
+.tag{font-family:Cinzel,Georgia,serif;font-weight:600;font-size:clamp(14px,2.5vw,23px);letter-spacing:.4em;padding-left:.42em;margin-top:clamp(8px,1.4vw,14px);color:var(--cream)}
+.hero{position:relative;min-height:clamp(300px,52vw,520px);display:flex;align-items:center;overflow:hidden;background:#3b3329}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,rgba(15,23,41,.82) 0%,rgba(15,23,41,.55) 45%,rgba(15,23,41,.05) 100%)}
+.hero .in{position:relative;z-index:2;padding:0 max(6vw,22px);color:#f6f1e7;max-width:640px}
+.hero h1{font-size:clamp(40px,7.5vw,66px);color:#f6f1e7}
+.hero .cta{background:none;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:10px;margin-top:26px;min-height:52px;padding:0 24px;border:1px solid rgba(246,241,231,.85);color:#f6f1e7;text-decoration:none;font-size:15px;letter-spacing:.12em;font-weight:500}
+[hidden]{display:none!important}
+</style>
+<header class="top" data-home>
+  <img class="logo" src="tiles-logo.svg" alt="Milén Rugs &amp; Design">
+</header>
+<section class="hero" data-home>
+  <img src="tiles-hero-sala.jpg" alt="">
+  <div class="in">
+    <h1>Explora nuestras colecciones</h1>
+    <button class="cta" id="cta">Ver colecciones</button>
+  </div>
+</section>
+
+<style>
+.gal{max-width:1000px;margin:0 auto;padding-top:0}
+.gal h2{font-size:clamp(30px,5vw,44px)}
+.note{font-size:14px;color:var(--soft);margin:6px 0 0}
+.filters{display:grid;gap:14px;margin:22px 0 18px}
+.frow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.frow b{font-weight:500;font-size:15px;color:var(--soft);width:100%}
+.chip{min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:16px}
+.chip[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.count{font-size:15px;color:var(--soft);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:clamp(14px,2.4vw,22px)}
+.item{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:0;overflow:hidden;transition:transform .2s ease}
+.item:active{transform:scale(.98)}
+.item img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e8e2d6}
+.item .meta{padding:14px 16px 16px;display:grid;gap:8px}
+.item h3{font-size:28px;font-weight:600}
+.item .row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;color:var(--soft)}
+.dots{display:flex;gap:5px}
+.dots i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+.empty{text-align:center;color:var(--soft);padding:40px 0}
+.empty button{margin-top:12px}
+</style>
+<div id="v-gal" hidden>
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--navy);color:var(--cream);display:flex;align-items:center;gap:16px;padding:12px max(6vw,18px)}
+.back{min-height:52px;padding:0 22px;border-radius:999px;border:0;background:var(--cream);color:var(--navy);font-weight:500;font-size:17px;display:inline-flex;align-items:center;gap:8px}
+.bar .mark{font-size:28px;margin-left:auto;color:var(--cream)}
+</style>
+<div class="bar"><button class="back" id="back">Inicio</button><img class="blogo" src="tiles-logo-cream.svg" alt="Milén Rugs &amp; Design"></div>
+<section class="band gal" aria-labelledby="gal-t">
+  <h2 id="gal-t">Hechas a mano</h2>
+  <p class="note">Piezas únicas, tejidas nudo a nudo.</p>
+  <div class="filters">
+    <div class="frow" id="f-col"><b>Color</b></div>
+    <div class="frow" id="f-size"><b>Medida</b></div>
+  </div>
+  <div class="count" id="count" aria-live="polite"></div>
+  <div class="grid" id="grid"></div>
+</section>
+</div>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(15,23,41,.6);display:none;z-index:9;padding:max(3vw,10px);overflow:auto}
+.ov.on{display:block}
+.sheet{max-width:900px;margin:0 auto;background:var(--bg);border-radius:8px;overflow:hidden;position:relative}
+.close{position:absolute;z-index:3;top:12px;right:12px;width:56px;height:56px;border-radius:50%;border:0;background:var(--card);font-size:28px;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.zbtn{display:block;width:100%;padding:0;border:0;background:#222;position:relative}
+.sheet .big{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.zhint{position:absolute;left:12px;bottom:12px;background:rgba(15,23,41,.75);color:#f6f1e7;border-radius:999px;padding:10px 18px;font-size:16px}
+.ft{font-size:15px;color:var(--soft);margin-top:6px}
+.sheet .body{padding:clamp(18px,4vw,36px);display:grid;gap:18px}
+.sheet .head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.sheet h3{font-size:clamp(38px,6vw,56px);font-weight:600}
+.sheet .col{color:var(--gold);font-size:16px}
+.sheet .amb{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px}
+.sizes{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.sizes li{border:1px solid var(--line);background:var(--card);border-radius:4px;padding:10px 16px;white-space:nowrap;font-size:17px}
+.lbl{font-size:15px;color:var(--soft);margin-bottom:8px}
+.ask{background:var(--btn);color:var(--btnink);border-radius:6px;padding:16px 20px;text-align:center;font-weight:500}
+.sheet .dots i{width:26px;height:26px}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="d-code">
+  <div class="sheet">
+    <button class="close" id="close" aria-label="Cerrar">×</button>
+    <button class="zbtn" id="d-zoom" aria-label="Ver foto completa con zoom"><img class="big" id="d-img" alt=""><span class="zhint">Ampliar</span></button>
+    <div class="body">
+      <div class="head"><div><div class="col" id="d-col"></div><h3 id="d-code"></h3></div></div>
+      <div><div class="lbl">Medida</div><ul class="sizes" id="d-sizes"></ul><div class="ft" id="d-ft"></div></div>
+    </div>
+  </div>
+</div>
+
+<style>
+.zv{position:fixed;inset:0;background:#0b0f19;z-index:20;display:none;touch-action:none;overflow:hidden}
+.zv.on{display:block}
+.zv img{position:absolute;left:50%;top:50%;max-width:100%;max-height:100%;transform-origin:center;user-select:none;-webkit-user-drag:none;will-change:transform}
+.zctl{position:absolute;left:0;right:0;bottom:max(20px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:14px}
+.zctl button{min-width:64px;height:64px;border-radius:999px;border:0;background:rgba(246,241,231,.94);color:#1c2a4a;font-size:28px;font-weight:500;padding:0 22px}
+.zctl #z-close{font-size:18px;background:#b08d57;color:#0f1729}
+.ztip{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);text-align:center;color:#f6f1e7;font-size:16px;background:rgba(11,15,25,.78);padding:10px 18px;border-radius:999px}
+</style>
+<div class="zv" id="zv" role="dialog" aria-modal="true" aria-label="Foto con zoom">
+  <img id="z-img" alt="" draggable="false">
+  <div class="zctl"><button id="z-out" aria-label="Alejar">−</button><button id="z-in" aria-label="Acercar">+</button><button id="z-close">Cerrar zoom</button></div>
+</div>
+
+<style>
+.rack{max-width:1000px;margin:0 auto}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.4vw,22px)}
+.tile{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;text-decoration:none;box-shadow:0 8px 22px -16px rgba(15,23,41,.45);transition:transform .2s ease}
+.tile:active{transform:scale(.98)}
+.tile .ph{aspect-ratio:4/3;background:#e8e2d6;overflow:hidden;position:relative;container-type:inline-size}
+.cv{position:absolute;inset:0;font-family:"Cormorant Garamond",Georgia,serif}
+.cv i{position:absolute;background:currentColor}
+.cv .br{position:absolute;top:10%;right:13%;text-align:right;font-size:5.4cqw;line-height:1.12;font-weight:500;font-variant:small-caps}
+.cv .br span{display:block;font-size:4.4cqw}
+.cv .tt{position:absolute;left:0;right:0;top:37%;text-align:center;font-size:7.6cqw;letter-spacing:.2em;padding-left:.2em;line-height:1.08;font-weight:500}
+.cv .sb{position:absolute;left:17%;bottom:14%;font-family:"Josefin Sans",Jost,sans-serif;font-weight:300;font-size:2.7cqw;letter-spacing:.2em;line-height:1.5}
+.tile .ph img,.tile .ph svg{width:100%;height:100%;object-fit:cover;display:block}
+.tgrid>.tile:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - clamp(6px,1.2vw,11px))}
+.tile.wide{grid-column:1/-1;flex-direction:row}
+.tile.wide .ph{aspect-ratio:3/4;width:42%;flex:none}
+.tile.wide .lb{flex:1;align-items:center;padding:clamp(18px,3vw,32px)}
+.tile.wide b{font-size:clamp(28px,4.4vw,40px)}
+.tile .lb{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 16px}
+.tile b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(22px,3.4vw,30px);line-height:1.05}
+.tile small{display:block;font-size:14px;color:var(--soft);margin-top:4px}
+.tile .ar{font-size:22px;color:var(--gold);flex:none}
+</style>
+<section class="band rack" id="cols" data-home aria-label="Colecciones">
+  <div class="tgrid" id="rack"></div>
+</section>
+
+<style>
+.help{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0}
+.help .hi{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:22px 16px;background:none;border:0;font:inherit;color:inherit}
+.help .hi+.hi{border-left:1px solid var(--line)}
+.help button.hi{cursor:pointer}
+.help em{font-style:normal;font-weight:500;font-size:15px;color:var(--gold);margin-top:4px}
+.help svg{width:34px;height:34px;color:var(--ink)}
+.help b{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;font-weight:600;line-height:1.1}
+.help span{font-size:14px;color:var(--soft);max-width:26ch}
+footer{text-align:center;background:var(--navy);color:var(--cream);margin-top:clamp(28px,5vw,64px)}
+footer .mark{font-size:30px;color:var(--cream)}
+footer .tag{font-size:11px;margin-top:6px}
+</style>
+<div class="band" data-home style="padding-top:0;padding-bottom:0"><section class="help" aria-label="Servicios">
+  <div class="hi"><b>Pruebas en casa</b><span>Elige las alfombras que te gusten y las probamos en tu espacio.</span></div>
+  <button class="hi" id="open-guia"><b>Guía de medidas</b><span>Qué tamaño va mejor en cada espacio.</span><em>Ver guía</em></button>
+</section></div>
+<style>
+.gd .sheet{max-width:820px}
+.gd .body{padding:clamp(20px,4vw,40px);display:grid;gap:20px}
+.gd h3{font-size:clamp(34px,5.5vw,48px);font-weight:600}
+.gd .intro{color:var(--soft);margin:6px 0 0;max-width:52ch}
+.gtabs{display:flex;flex-wrap:wrap;gap:10px}
+.gfig{background:#ece9e2;border-radius:6px;padding:14px;display:grid;place-items:center}
+.gfig svg{width:100%;max-width:520px;height:auto;display:block}
+.gsizes{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.gsizes li{display:flex;justify-content:space-between;gap:12px;border:1px solid var(--line);background:var(--card);border-radius:4px;padding:12px 16px}
+.gsizes b{white-space:nowrap;font-weight:500}
+.gtips{margin:0;padding-left:20px;display:grid;gap:8px}
+.gsteps{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 20px}
+.gsteps h4{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:600;margin:0 0 8px}
+.gsteps ol{margin:0;padding-left:20px;display:grid;gap:6px}
+</style>
+<div class="ov gd" id="guia" role="dialog" aria-modal="true" aria-labelledby="g-t">
+  <div class="sheet">
+    <button class="close" id="close-guia" aria-label="Cerrar guía">×</button>
+    <div class="body">
+      <div><h3 id="g-t">Guía de medidas</h3><p class="intro">Medidas recomendadas según el espacio.</p></div>
+      <div class="gtabs" id="g-tabs"></div>
+      <div class="gfig" id="g-fig"></div>
+      <div><div class="lbl">Medidas recomendadas</div><ul class="gsizes" id="g-sizes"></ul></div>
+      <div><div class="lbl">Consejos</div><ul class="gtips" id="g-tips"></ul></div>
+      <div class="gsteps"><h4>Cómo medir tu espacio</h4><ol>
+        <li>Mide el largo y el ancho del área donde va la alfombra, no de todo el cuarto.</li>
+        <li>Deja entre 30 y 60 cm de piso libre entre la alfombra y las paredes.</li>
+        <li>Marca el área en el piso con masking tape para ver cómo se siente el tamaño.</li>
+        <li>Si dudas entre dos medidas, casi siempre se ve mejor la más grande.</li>
+      </ol></div>
+    </div>
+  </div>
+</div>
+<footer class="band">
+  <img src="tiles-logo-cream.svg" alt="Milén Rugs &amp; Design" style="display:block;width:120px;height:auto;margin:0 auto;opacity:.9">
+</footer>
+
+<style>
+/* Plain, editorial finish: square corners, no shadows, spaced caps like the printed catalogs */
+.chip,.go,.back,.cta,.tile,.item,.sheet,.zbtn,.zhint,.zctl button,.gsizes li,.gsteps,.gfig,.help,.sizes li{border-radius:0!important;box-shadow:none!important}
+.tile,.item{transition:none}.tile:active,.item:active{transform:none}
+.chip,.back,.cta,.zhint,.zctl button,.help em,.item .row,.lbl,.count,.sheet .col,.frow b{font-family:"Josefin Sans",Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;font-weight:400}
+.chip{font-size:13px;padding:0 16px;min-height:46px;background:transparent}
+.chip[aria-pressed=true]{background:var(--navy);color:#fcf8db;border-color:var(--navy)}
+.back{font-size:13px;background:transparent!important;color:#fcf8db!important;border:1px solid rgba(252,248,219,.7)!important}
+.cta{font-size:13px}
+.item h3,.sheet h3,.gd h3,.gal h2{font-weight:500!important}
+.item .row{font-size:11.5px}
+.lbl,.count,.frow b,.sheet .col{font-size:12px}
+.zhint{font-size:12px;background:rgba(25,25,50,.7);padding:8px 14px}
+.close{border-radius:0!important;box-shadow:none!important;width:52px;height:52px;font-size:26px}
+.hero::before{background:linear-gradient(90deg,rgba(25,25,50,.62) 0%,rgba(25,25,50,.3) 50%,rgba(25,25,50,0) 85%)}
+.help b{font-weight:500}
+.item .row:last-child{text-transform:none;letter-spacing:.06em;font-size:14px}
+.ov{background:rgba(25,25,50,.55)}
+</style>
+<script>
+{
+const rugsData=[
+  {c:'1798',ft:`9'7" × 12'8"`,m:'2.92 × 3.86',w:2.92,fam:'rojo',file:'1798'},
+  {c:'1818',ft:`9'9" × 12'0"`,m:'2.97 × 3.66',w:2.97,fam:'tierra',file:'1818'},
+  {c:'2066',ft:`9'5" × 12'5"`,m:'2.87 × 3.78',w:2.87,fam:'azul',file:'2066'},
+  {c:'2129',ft:`7'10" × 11'0"`,m:'2.39 × 3.35',w:2.39,fam:'rojo',file:'2129'},
+  {c:'2084',ft:`6'6" × 9'7"`,m:'1.98 × 2.92',w:1.98,fam:'rojo',file:'2084'},
+  {c:'2115',ft:`8'11" × 11'10"`,m:'2.72 × 3.61',w:2.72,fam:'azul',file:'2115'},
+  {c:'1714',ft:`7'9" × 11'3"`,m:'2.36 × 3.43',w:2.36,fam:'amarillo',file:'1714'},
+  {c:'Sin código',ft:'',m:'',w:0,fam:'tierra',file:'sin-codigo'}
+];
+const FAM={rojo:'Rojos y rosas',tierra:'Tierra y beige',azul:'Azules y grises',amarillo:'Amarillos y verdes'};
+const bucket=w=>!w?'':w<2.2?'M':w<2.8?'L':'XL';
+const SIZES=[['all','Todas'],['M','Hasta 2 m de ancho'],['L','2.3 a 2.7 m de ancho'],['XL','2.8 m o más de ancho']];
+const COLS=[['all','Todos'],...Object.entries(FAM)];
+const st={col:'all',size:'all'};
+const img=r=>'hm-'+r.file+'.jpg';
+const label=r=>r.c==='Sin código'?r.c:'Ref. '+r.c;
+const $=id=>document.getElementById(id);
+
+const chips=(el,list,key)=>{el.insertAdjacentHTML('beforeend',list.map(([v,t])=>`<button class="chip" data-k="${key}" data-v="${v}" aria-pressed="${st[key]===v}">${t}</button>`).join(''))};
+chips($('f-col'),COLS,'col');chips($('f-size'),SIZES,'size');
+
+const render=()=>{
+  document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',st[b.dataset.k]===b.dataset.v));
+  const list=rugsData.filter(r=>(st.col==='all'||r.fam===st.col)&&(st.size==='all'||bucket(r.w)===st.size));
+  $('count').textContent=list.length===1?'1 alfombra':list.length+' alfombras';
+  $('grid').innerHTML=list.length?list.map(r=>`<button class="item" data-c="${r.c}">
+    <img src="${img(r)}" alt="Alfombra ${label(r)}" loading="lazy">
+    <div class="meta"><div class="row"><span>${FAM[r.fam]}</span></div><h3>${label(r)}</h3><div class="row"><span>${r.m?r.m+' m':'Medida por confirmar'}</span></div></div>
+  </button>`).join(''):`<div class="empty" style="grid-column:1/-1">No hay alfombras con esos filtros.<br><button class="chip" id="clear">Quitar filtros</button></div>`;
+};
+document.addEventListener('click',e=>{
+  const ch=e.target.closest('.chip[data-k]');if(ch){st[ch.dataset.k]=ch.dataset.v;render();return}
+  if(e.target.closest('#clear')){st.col='all';st.size='all';render();return}
+  const it=e.target.closest('.item');if(it)openD(it.dataset.c);
+});
+
+const ov=$('ov');let last=null,cur=null;
+const openD=c=>{const r=rugsData.find(x=>x.c===c);if(!r)return;cur=r;last=document.activeElement;
+  $('d-img').src=img(r);$('d-img').alt='Alfombra '+label(r);
+  $('d-col').textContent='Hecha a mano';$('d-code').textContent=label(r);
+  $('d-sizes').innerHTML=`<li>${r.m?r.m+' m':'Por confirmar'}</li>`;$('d-ft').textContent=r.ft?'En pies: '+r.ft:'';
+  ov.scrollTop=0;ov.classList.add('on');document.body.style.overflow='hidden';$('close').focus()};
+const closeD=()=>{closeZ();ov.classList.remove('on');document.body.style.overflow='';if(last)last.focus()};
+$('close').addEventListener('click',closeD);
+ov.addEventListener('click',e=>{if(e.target===ov)closeD()});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(zv.classList.contains('on'))closeZ();else if(ov.classList.contains('on'))closeD()});
+
+/* zoom */
+const zv=$('zv'),zi=$('z-img');let z={s:1,x:0,y:0};const pts=new Map();let pinch=null,lastTap=0;
+const clampZ=()=>{z.s=Math.min(5,Math.max(1,z.s));const mx=(zi.offsetWidth*z.s-innerWidth)/2,my=(zi.offsetHeight*z.s-innerHeight)/2;z.x=Math.max(-Math.max(0,mx),Math.min(Math.max(0,mx),z.x));z.y=Math.max(-Math.max(0,my),Math.min(Math.max(0,my),z.y))};
+const apply=()=>{clampZ();zi.style.transform=`translate(calc(-50% + ${z.x}px),calc(-50% + ${z.y}px)) scale(${z.s})`};
+const openZ=()=>{if(!cur)return;zi.src=img(cur);zi.alt='Alfombra '+label(cur);z={s:1,x:0,y:0};apply();zv.classList.add('on');$('z-close').focus()};
+const closeZ=()=>{zv.classList.remove('on');pts.clear();pinch=null};
+$('d-zoom').addEventListener('click',openZ);
+$('z-close').addEventListener('click',()=>{closeZ();$('d-zoom').focus()});
+$('z-in').addEventListener('click',()=>{z.s*=1.6;apply()});
+$('z-out').addEventListener('click',()=>{z.s/=1.6;if(z.s<=1.01)z={s:1,x:0,y:0};apply()});
+zv.addEventListener('pointerdown',e=>{if(e.target.closest('.zctl'))return;zv.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:z.s}}
+  else{const t=Date.now();if(t-lastTap<300){z=z.s>1?{s:1,x:0,y:0}:{s:2.5,x:0,y:0};apply()}lastTap=t}});
+zv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);const dx=e.clientX-p.x,dy=e.clientY-p.y;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===2&&pinch){const [a,b]=[...pts.values()];z.s=pinch.s*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d;apply()}
+  else if(pts.size===1&&z.s>1){z.x+=dx;z.y+=dy;apply()}});
+const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null};
+zv.addEventListener('pointerup',up);zv.addEventListener('pointercancel',up);
+zv.addEventListener('wheel',e=>{e.preventDefault();z.s*=e.deltaY<0?1.15:1/1.15;apply()},{passive:false});
+addEventListener('resize',()=>{if(zv.classList.contains('on'))apply()});
+
+const cats=[
+  {n:'Catálogo 01',t:'Catálogo Milén',d:'Nuestra selección de alfombras para sala, comedor y habitación.',u:'https://canva.link/9yj8q2azeoisujl',p:'classic'},
+  {n:'Catálogo 02',t:'Catálogo Milén II',d:'Más estilos, texturas y medidas para encontrar la tuya.',u:'https://canva.link/y857wekzop1kc8s',p:'geo'},
+  {n:'Catálogo 03',t:'Abstract',d:'Diseños modernos y abstractos que le dan carácter a cualquier espacio.',u:'https://canva.link/milen-abstract-collection',p:'abstract'}
+];
+const fringe=y=>{let s='';const d=y<100?-1:1;for(let x=14;x<=226;x+=8)s+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+d*12}" stroke="#d9c9a6" stroke-width="2" stroke-linecap="round"/>`;return s};
+const art={
+  classic:`<rect x="10" y="14" width="220" height="292" fill="#7a1f24"/><rect x="22" y="26" width="196" height="268" fill="none" stroke="#e7d3a8" stroke-width="3"/><rect x="32" y="36" width="176" height="248" fill="#1c2a4a"/><rect x="40" y="44" width="160" height="232" fill="#8c2a2c"/><path d="M120 80 L178 160 L120 240 L62 160Z" fill="#1c2a4a" stroke="#e7d3a8" stroke-width="3"/><path d="M120 112 L154 160 L120 208 L86 160Z" fill="#b08d57"/><circle cx="120" cy="160" r="10" fill="#f6f1e7"/>`,
+  geo:`<rect x="10" y="14" width="220" height="292" fill="#d8c3a0"/><g fill="#c2a77c">${Array.from({length:9},(_,i)=>`<rect x="10" y="${30+i*32}" width="220" height="10"/>`).join('')}</g><g fill="none" stroke="#8a6a43" stroke-width="2.5">${[70,120,170].map(x=>[90,160,230].map(y=>`<path d="M${x} ${y-22}L${x+22} ${y}L${x} ${y+22}L${x-22} ${y}Z"/>`).join('')).join('')}</g><rect x="10" y="14" width="220" height="292" fill="none" stroke="#8a6a43" stroke-width="4"/>`,
+  abstract:`<rect x="10" y="14" width="220" height="292" fill="#ece6da"/><path d="M10 120 C70 90 110 170 170 130 S230 100 230 100 V214 C180 250 130 190 80 230 S10 250 10 250Z" fill="#a9b3c6"/><path d="M10 170 C60 150 100 210 150 190 S220 160 230 175 V200 C190 215 150 240 100 225 S30 215 10 230Z" fill="#1c2a4a" opacity=".85"/><path d="M60 40 C110 60 90 95 140 90 S200 50 210 70" fill="none" stroke="#b08d57" stroke-width="5" stroke-linecap="round"/>`
+};
+const tile=(href,ph,name,sub,cls='')=>`<a class="tile ${cls}" href="${href}"><div class="ph">${ph}</div><div class="lb"><div><b>${name}</b><small>${sub}</small></div></div></a>`;
+const svgArt=p=>`<svg viewBox="10 14 220 292" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[p]}</svg>`;
+const cv=(bg,ink,title,sub,tt='')=>`<div class="cv" style="background:${bg};color:${ink}"><i style="top:7%;right:6%;width:44%;height:1px"></i><i style="top:3%;right:10%;width:1px;height:33%"></i><div class="br">Milén<span>RUGS &amp; DESIGN</span></div><div class="tt" style="${tt}">${title}</div><i style="left:13%;bottom:4%;width:1px;height:25%"></i><i style="left:8%;bottom:11%;width:56%;height:1px"></i><div class="sb">${sub}</div></div>`;
+const coverImg=(src,bg,fit)=>`<img src="${src}" alt="" style="object-fit:${fit||'contain'};background:${bg}">`;
+$('rack').innerHTML=tile(cats[2].u,coverImg('tiles-abstract-cover.jpg','#ece9e3','cover'),'Abstract Collection','Alfombras abstractas')
+  +tile(cats[1].u,cv('#e6e6da','#1f1f1f','NATURAL<br>COLLECTION','FIBRAS NATURALES<br>100% HECHAS A MANO'),'Natural Collection','Fibras naturales, hechas a mano')
+  +tile(cats[0].u,cv('#000','#fff','SIGNATURE<br>COLLECTION','ALFOMBRAS Y OBRAS DE ARTE<br>TAMAÑOS: MEDIANAS Y GRANDES'),'Signature Collection','Colecciones variadas')
+  +tile('https://canva.link/ummlfjkrskdzcjm','<img src="tiles-lighting.jpg" alt="" style="object-position:50% 45%">','Milén Lighting','Lámparas')
+  +tile('#hechas-a-mano','<img src="hm-portada.jpg" alt="" style="object-position:50% 40%">','Hechas a mano','Tejidas nudo a nudo')
+  +tile('https://canva.link/udcsgy97yrbyrke',cv('#525252','#fff','CLASSIC<br>COLLECTION','FABRICADAS EN EL MEDIO ORIENTE<br>TAMAÑOS: MEDIANAS Y GRANDES'),'Classic Collection','Diseños clásicos y atemporales')
+  +tile('https://canva.link/udcsgy97yrbyrke',cv('#cecbb6','#1f1f1f','ROUND &amp;<br>OVAL<br>COLLECTION','MEDIDAS EN CENTÍMETROS','top:33%;font-size:6.6cqw'),'Round &amp; Oval Collection','Alfombras redondas y ovaladas');
+
+
+const ROOMS={
+ sala:{t:'Sala',sizes:[['Sala pequeña','1.60 × 2.30 m'],['Sala mediana','2.00 × 2.90 m'],['Sala grande','2.40 × 3.40 m'],['Sala muy amplia','3.00 × 4.00 m']],
+  tips:['Lo ideal es que al menos las patas delanteras del sofá y los sillones queden sobre la alfombra.','La alfombra debe ser unos 20 cm más ancha que el sofá de cada lado.','En salas abiertas, la alfombra ayuda a marcar dónde empieza y termina la sala.'],
+  fig:`<rect x="20" y="20" width="360" height="220" fill="none" stroke="#b9b2a2" stroke-dasharray="6 6"/><rect x="70" y="60" width="260" height="150" rx="4" fill="#cdbfa6"/><rect x="95" y="40" width="210" height="45" rx="8" fill="#191932"/><rect x="40" y="105" width="55" height="70" rx="8" fill="#191932" opacity=".8"/><rect x="305" y="105" width="55" height="70" rx="8" fill="#191932" opacity=".8"/><rect x="155" y="115" width="90" height="45" rx="4" fill="#fffdf8" stroke="#191932"/><text x="200" y="232" text-anchor="middle" font-size="13" fill="#5b6479">Patas delanteras sobre la alfombra</text>`},
+ comedor:{t:'Comedor',sizes:[['Mesa redonda de 4','2.00 m redonda o 2.00 × 2.90 m'],['Mesa de 6','2.40 × 3.40 m'],['Mesa de 8','2.70 × 3.70 m o 3.00 × 4.00 m']],
+  tips:['La alfombra debe sobresalir 60 a 75 cm de la mesa por cada lado.','Así las sillas quedan sobre la alfombra aunque las saques para sentarte.','Usa la forma de la mesa: mesa rectangular con alfombra rectangular, mesa redonda con alfombra redonda o cuadrada.'],
+  fig:`<rect x="20" y="20" width="360" height="220" fill="none" stroke="#b9b2a2" stroke-dasharray="6 6"/><rect x="60" y="45" width="280" height="170" rx="4" fill="#cdbfa6"/><rect x="130" y="100" width="140" height="60" rx="4" fill="#fffdf8" stroke="#191932"/>${[150,200,250].map(x=>`<rect x="${x-14}" y="70" width="28" height="24" rx="5" fill="#191932"/><rect x="${x-14}" y="166" width="28" height="24" rx="5" fill="#191932"/>`).join('')}<rect x="98" y="118" width="24" height="24" rx="5" fill="#191932"/><rect x="278" y="118" width="24" height="24" rx="5" fill="#191932"/><text x="200" y="234" text-anchor="middle" font-size="13" fill="#5b6479">60 a 75 cm libres alrededor de la mesa</text>`},
+ dormitorio:{t:'Dormitorio',sizes:[['Cama individual','1.60 × 2.30 m'],['Cama matrimonial o queen','2.40 × 3.40 m'],['Cama king','3.00 × 4.00 m'],['A los lados de la cama','0.80 × 2.40 m (par de caminos)']],
+  tips:['Pon la alfombra bajo los dos tercios de abajo de la cama, dejando libre la parte de las mesas de noche.','Debe sobresalir 45 a 60 cm a cada lado de la cama, para pisar suave al levantarte.','Si prefieres algo más pequeño, usa dos caminos, uno a cada lado.'],
+  fig:`<rect x="20" y="20" width="360" height="220" fill="none" stroke="#b9b2a2" stroke-dasharray="6 6"/><rect x="85" y="95" width="230" height="135" rx="4" fill="#cdbfa6"/><rect x="140" y="30" width="120" height="170" rx="6" fill="#fffdf8" stroke="#191932"/><rect x="150" y="38" width="45" height="26" rx="5" fill="#191932" opacity=".8"/><rect x="205" y="38" width="45" height="26" rx="5" fill="#191932" opacity=".8"/><rect x="100" y="35" width="32" height="32" rx="3" fill="#191932"/><rect x="268" y="35" width="32" height="32" rx="3" fill="#191932"/><text x="200" y="224" text-anchor="middle" font-size="13" fill="#5b6479">Bajo los 2/3 de abajo de la cama</text>`},
+ pasillo:{t:'Pasillo',sizes:[['Pasillo angosto','0.70 × 2.40 m'],['Pasillo normal','0.80 × 3.00 m'],['Pasillo largo','0.90 × 4.00 m o más']],
+  tips:['Deja 10 a 15 cm de piso libre a cada lado del camino.','Deja unos 30 cm libres en cada extremo del pasillo.','Si hay puertas, revisa que abran sin topar con la alfombra.'],
+  fig:`<rect x="20" y="95" width="360" height="70" fill="none" stroke="#b9b2a2" stroke-dasharray="6 6"/><rect x="50" y="107" width="300" height="46" rx="3" fill="#cdbfa6"/><text x="200" y="190" text-anchor="middle" font-size="13" fill="#5b6479">10 a 15 cm libres a cada lado</text>`}
+};
+let room='sala';
+const gd=$('guia');let gLast=null;
+const drawG=()=>{const r=ROOMS[room];
+  $('g-tabs').innerHTML=Object.entries(ROOMS).map(([k,v])=>`<button class="chip" data-room="${k}" aria-pressed="${k===room}">${v.t}</button>`).join('');
+  $('g-fig').innerHTML=`<svg viewBox="0 0 400 260" role="img" aria-label="Cómo va la alfombra en ${r.t.toLowerCase()}">${r.fig}</svg>`;
+  $('g-sizes').innerHTML=r.sizes.map(([a,b])=>`<li><span>${a}</span><b>${b}</b></li>`).join('');
+  $('g-tips').innerHTML=r.tips.map(t=>`<li>${t}</li>`).join('')};
+$('g-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-room]');if(b){room=b.dataset.room;drawG()}});
+const openG=()=>{gLast=document.activeElement;room='sala';drawG();gd.scrollTop=0;gd.classList.add('on');document.body.style.overflow='hidden';$('close-guia').focus()};
+const closeG=()=>{gd.classList.remove('on');document.body.style.overflow='';if(gLast)gLast.focus()};
+$('open-guia').addEventListener('click',openG);$('close-guia').addEventListener('click',closeG);
+gd.addEventListener('click',e=>{if(e.target===gd)closeG()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&gd.classList.contains('on'))closeG()});
+const isGal=()=>location.hash==='#hechas-a-mano'||location.hash==='#alfombras';
+const show=()=>{const g=isGal();$('v-gal').hidden=!g;document.querySelectorAll('[data-home]').forEach(s=>s.hidden=g);if(!g)closeD();scrollTo(0,0)};
+const goHome=()=>{location.hash='inicio'};
+$('back').addEventListener('click',goHome);
+$('cta').addEventListener('click',()=>$('cols').scrollIntoView({behavior:'smooth'}));
+addEventListener('hashchange',show);
+render();show();
+const kiosk=matchMedia('(min-width:900px) and (orientation:portrait)');
+let idle;const reset=()=>{clearTimeout(idle);if(!kiosk.matches)return;idle=setTimeout(()=>{closeD();closeG();st.col='all';st.size='all';render();if(isGal())goHome();else scrollTo({top:0,behavior:'smooth'})},90000)};
+['pointerdown','scroll','keydown'].forEach(e=>addEventListener(e,reset,{passive:true}));reset();
+}
+</script>
+</body>
+</html>
