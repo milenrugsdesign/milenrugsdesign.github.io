@@ -335,7 +335,7 @@ const tile=(href,ph,name,sub,cls='')=>`<a class="tile ${cls}" href="${href}"><di
 const svgArt=p=>`<svg viewBox="10 14 220 292" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[p]}</svg>`;
 const cv=(bg,ink,title,sub,tt='')=>`<div class="cv" style="background:${bg};color:${ink}"><i style="top:7%;right:6%;width:44%;height:1px"></i><i style="top:3%;right:10%;width:1px;height:33%"></i><div class="br">Milén<span>RUGS &amp; DESIGN</span></div><div class="tt" style="${tt}">${title}</div><i style="left:13%;bottom:4%;width:1px;height:25%"></i><i style="left:8%;bottom:11%;width:56%;height:1px"></i><div class="sb">${sub}</div></div>`;
 const coverImg=(src,bg,fit)=>`<img src="${src}" alt="" style="object-fit:${fit||'contain'};background:${bg}">`;
-$('rack').innerHTML=tile(cats[2].u,coverImg('tiles-abstract-cover.jpg','#ece9e3','cover'),'Abstract Collection','Alfombras abstractas')
+$('rack').innerHTML=tile(cats[2].u,coverImg('tiles-abstract-cover.jpg','#ece9e3','cover'),'Abstract Collection','Alfombras modernas')
   +tile(cats[1].u,cv('#e6e6da','#1f1f1f','NATURAL<br>COLLECTION','FIBRAS NATURALES<br>100% HECHAS A MANO'),'Natural Collection','Fibras naturales, hechas a mano')
   +tile(cats[0].u,cv('#000','#fff','SIGNATURE<br>COLLECTION','ALFOMBRAS Y OBRAS DE ARTE<br>TAMAÑOS: MEDIANAS Y GRANDES'),'Signature Collection','Colecciones variadas')
   +tile('https://canva.link/ummlfjkrskdzcjm','<img src="tiles-lighting.jpg" alt="" style="object-position:50% 45%">','Milén Lighting','Lámparas')
