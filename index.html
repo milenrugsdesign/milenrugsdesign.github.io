@@ -259,6 +259,7 @@ footer .tag{font-size:11px;margin-top:6px}
 .item .row:last-child{text-transform:none;letter-spacing:.06em;font-size:14px}
 .ov{background:rgba(25,25,50,.55)}
 .help{background:var(--navy)!important;border-color:var(--navy)!important}.help b{color:#f6f1e7}.help span{color:rgba(246,241,231,.75)}.help .hi+.hi{border-left-color:rgba(246,241,231,.22)}
+.tile .lb{position:relative}.tile .lb.hasb{padding-top:44px}.tile .badge{position:absolute;top:18px;left:0;right:0;text-align:center;font-family:'Josefin Sans',Jost,sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
 </style>
 <script>
 {
@@ -342,12 +343,12 @@ const art={
   geo:`<rect x="10" y="14" width="220" height="292" fill="#d8c3a0"/><g fill="#c2a77c">${Array.from({length:9},(_,i)=>`<rect x="10" y="${30+i*32}" width="220" height="10"/>`).join('')}</g><g fill="none" stroke="#8a6a43" stroke-width="2.5">${[70,120,170].map(x=>[90,160,230].map(y=>`<path d="M${x} ${y-22}L${x+22} ${y}L${x} ${y+22}L${x-22} ${y}Z"/>`).join('')).join('')}</g><rect x="10" y="14" width="220" height="292" fill="none" stroke="#8a6a43" stroke-width="4"/>`,
   abstract:`<rect x="10" y="14" width="220" height="292" fill="#ece6da"/><path d="M10 120 C70 90 110 170 170 130 S230 100 230 100 V214 C180 250 130 190 80 230 S10 250 10 250Z" fill="#a9b3c6"/><path d="M10 170 C60 150 100 210 150 190 S220 160 230 175 V200 C190 215 150 240 100 225 S30 215 10 230Z" fill="#1c2a4a" opacity=".85"/><path d="M60 40 C110 60 90 95 140 90 S200 50 210 70" fill="none" stroke="#b08d57" stroke-width="5" stroke-linecap="round"/>`
 };
-const tile=(href,ph,name,sub,cls='')=>`<a class="tile ${cls}" href="${href}"><div class="ph">${ph}</div><div class="lb"><div><b>${name}</b><small>${sub}</small></div></div></a>`;
+const tile=(href,ph,name,sub,cls='',badge='')=>`<a class="tile ${cls}" href="${href}"><div class="ph">${ph}</div><div class="lb${badge?' hasb':''}">${badge?`<span class="badge">${badge}</span>`:''}<div><b>${name}</b><small>${sub}</small></div></div></a>`;
 const svgArt=p=>`<svg viewBox="10 14 220 292" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[p]}</svg>`;
 const cv=(bg,ink,title,sub,tt='')=>`<div class="cv" style="background:${bg};color:${ink}"><i style="top:7%;right:6%;width:44%;height:1px"></i><i style="top:3%;right:10%;width:1px;height:33%"></i><div class="br">Milén<span>RUGS &amp; DESIGN</span></div><div class="tt" style="${tt}">${title}</div><i style="left:13%;bottom:4%;width:1px;height:25%"></i><i style="left:8%;bottom:11%;width:56%;height:1px"></i><div class="sb">${sub}</div></div>`;
 const coverImg=(src,bg,fit)=>`<img src="${src}" alt="" style="object-fit:${fit||'contain'};background:${bg}">`;
-$('rack').innerHTML=tile(cats[2].u,coverImg('tiles-abstract-cover.jpg','#ece9e3','cover'),'Abstract Collection','Alfombras modernas')
-  +tile(cats[1].u,cv('#e6e6da','#1f1f1f','NATURAL<br>COLLECTION','FIBRAS NATURALES<br>100% HECHAS A MANO'),'Natural Collection','Fibras naturales, hechas a mano')
+$('rack').innerHTML=tile(cats[2].u,coverImg('tiles-abstract-cover.jpg','#ece9e3','cover'),'Abstract Collection','Alfombras modernas','','Best seller')
+  +tile(cats[1].u,cv('#e6e6da','#1f1f1f','NATURAL<br>COLLECTION','FIBRAS NATURALES<br>100% HECHAS A MANO'),'Natural Collection','Fibras naturales, hechas a mano','','Best seller')
   +tile(cats[0].u,cv('#000','#fff','SIGNATURE<br>COLLECTION','ALFOMBRAS Y OBRAS DE ARTE<br>TAMAÑOS: MEDIANAS Y GRANDES'),'Signature Collection','Colecciones variadas')
   +tile('https://canva.link/ummlfjkrskdzcjm','<img src="tiles-lighting-sala.jpg" alt="">','Milén Lighting','Lámparas')
   +tile('#hechas-a-mano','<img src="hk-portada.jpg" alt="">','Hand Knotted','Tejidas nudo a nudo')
